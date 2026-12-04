@@ -6,7 +6,7 @@
   <title>Ai STORE | شهادة ضمان - Warranty</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-page: #eef2f5;
@@ -14,8 +14,7 @@
       --ink-main: #18222f;
       --ink-muted: #556273;
       --line-soft: #d7dfe8;
-      --line-strong: #233042;
-      --geo-stroke: #1f2d3d;
+      --line-dash: #4b5563;
       --accent: #0f6b5b;
       --accent-dark: #0a4e42;
       --danger: #b42318;
@@ -39,7 +38,7 @@
     }
 
     .topbar-wrap {
-      max-width: 1020px;
+      max-width: 980px;
       margin: 16px auto 10px;
       padding: 0 12px;
       display: flex;
@@ -74,7 +73,7 @@
       font-family: inherit;
       font-size: 13px;
       font-weight: 700;
-      padding: 8px 12px;
+      padding: 8px 13px;
       border-radius: 8px;
       cursor: pointer;
       transition: 0.15s ease;
@@ -93,12 +92,6 @@
     .btn-primary:hover {
       background: var(--accent-dark);
       border-color: var(--accent-dark);
-    }
-
-    .btn-accent-outline {
-      background: #f0fdf9;
-      border-color: #99f6e4;
-      color: var(--accent-dark);
     }
 
     .btn-danger {
@@ -134,59 +127,36 @@
       background: var(--paper-bg);
       border: 1px solid var(--line-soft);
       border-radius: 6px;
-      padding: 38px 46px 96px 72px;
+      padding: 36px 46px 94px 68px;
       box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
       overflow: hidden;
       min-height: 1080px;
     }
 
     body[data-lang="en"] .sheet {
-      padding: 38px 72px 96px 46px;
+      padding: 36px 68px 94px 46px;
     }
 
-    .geo-top-right {
+    /* زخرفة هندسية على اليسار */
+    .geo-left-top {
       position: absolute;
       top: 0;
-      right: 0;
-      width: 215px;
-      height: 150px;
+      left: 0;
+      width: 190px;
+      height: 135px;
       pointer-events: none;
       z-index: 1;
     }
 
+    /* زخرفة هندسية سفلية يسار مبعدة بوضوح عن نص العنوان */
     .geo-bottom-left {
       position: absolute;
       bottom: 0;
       left: 0;
-      width: 148px;
-      height: 108px;
+      width: 145px;
+      height: 105px;
       pointer-events: none;
       z-index: 1;
     }
 
     .sheet-content {
-      position: relative;
-      z-index: 2;
-    }
-
-    /* ترويسة مميزة: شهادة ضمان و WARRANTY في الوسط، و Ai STORE في الوسط أسفلها وعلى اليسار */
-    .brand-header {
-      position: relative;
-      text-align: center;
-      margin-bottom: 26px;
-      padding-bottom: 14px;
-      border-bottom: 1.5px solid var(--line-soft);
-    }
-
-    .doc-title-ar {
-      font-size: 25px;
-      font-weight: 900;
-      margin: 0;
-      color: var(--ink-main);
-    }
-
-    .doc-title-en {
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 3px;
-      color: var(--ink-muted);
