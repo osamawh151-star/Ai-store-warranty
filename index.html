@@ -15,9 +15,11 @@
       --ink-muted: #556273;
       --line-soft: #d7dfe8;
       --line-strong: #233042;
+      --geo-stroke: #1f2d3d;
       --accent: #0f6b5b;
       --accent-dark: #0a4e42;
       --danger: #b42318;
+      --ok: #157347;
     }
 
     * {
@@ -41,6 +43,9 @@
       max-width: 980px;
       margin: 16px auto 10px;
       padding: 0 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
     .toolbar {
@@ -123,35 +128,35 @@
       position: relative;
       background: var(--paper-bg);
       border: 1px solid var(--line-soft);
-      border-radius: 8px;
-      padding: 36px 44px 86px 64px;
+      border-radius: 6px;
+      padding: 42px 46px 92px 68px;
       box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
       overflow: hidden;
       min-height: 1080px;
     }
 
     body[data-lang="en"] .sheet {
-      padding: 36px 64px 86px 44px;
+      padding: 42px 68px 92px 46px;
     }
 
-    /* زخرفة هندسية علوية يمين */
+    /* الزخرفة الهندسية العلوية */
     .geo-top-right {
       position: absolute;
       top: 0;
       right: 0;
-      width: 190px;
-      height: 130px;
+      width: 210px;
+      height: 150px;
       pointer-events: none;
       z-index: 1;
     }
 
-    /* زخرفة هندسية سفلية يسار مبعدة بوضوح عن النصوص */
+    /* الزخرفة الهندسية السفلية - مبعدة بوضوح عن نص العنوان */
     .geo-bottom-left {
       position: absolute;
       bottom: 0;
       left: 0;
-      width: 145px;
-      height: 105px;
+      width: 150px;
+      height: 110px;
       pointer-events: none;
       z-index: 1;
     }
@@ -161,83 +166,49 @@
       z-index: 2;
     }
 
-    /* ترويسة مميزة: شهادة ضمان وورنتي بالمنتصف و Ai STORE على اليسار */
-    .cert-header {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 12px;
-      padding: 8px 0 18px;
-      margin-bottom: 18px;
-      border-bottom: 1.5px solid #e2e8f0;
-    }
-
-    .header-side-ar {
+    .brand-header {
       display: flex;
-      justify-content: flex-start;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      margin-bottom: 24px;
     }
 
-    .header-side-en {
-      display: flex;
-      justify-content: flex-end;
-    }
-
-    .brand-badge {
-      font-size: 23px;
+    .brand-title {
+      font-size: 32px;
       font-weight: 800;
-      color: var(--ink-main);
-      letter-spacing: 0.4px;
-      padding: 4px 12px;
-      border-right: 4px solid var(--accent);
-      background: #f8fafc;
-      border-radius: 4px;
-    }
-
-    body[data-lang="en"] .brand-badge {
-      border-right: none;
-      border-left: 4px solid var(--accent);
-    }
-
-    .center-title-wrap {
-      text-align: center;
-    }
-
-    .doc-title-main {
+      letter-spacing: 0.5px;
       margin: 0;
-      font-size: 27px;
-      font-weight: 800;
       color: var(--ink-main);
-      line-height: 1.2;
     }
 
-    .doc-title-sub {
-      margin-top: 2px;
-      font-size: 13px;
+    .doc-title-ar {
+      font-size: 22px;
       font-weight: 800;
-      letter-spacing: 3px;
-      color: var(--accent-dark);
+      margin: 4px 0 2px;
+      color: var(--ink-main);
+    }
+
+    .doc-title-en {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--ink-muted);
       text-transform: uppercase;
     }
 
-    /* تقسيم الحقول: عمود يمين بشحطات واضحة وعمود يسار للمعلومات الإضافية */
-    .meta-layout {
+    .meta-grid {
       display: grid;
-      grid-template-columns: 1.25fr 1fr;
-      gap: 14px 36px;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 28px;
       margin-bottom: 22px;
       align-items: end;
     }
 
-    .col-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 13px;
-    }
-
     .field-row {
       display: flex;
-      align-items: flex-end;
-      gap: 10px;
+      align-items: center;
+      gap: 8px;
       min-height: 30px;
     }
 
@@ -246,33 +217,30 @@
       font-size: 14px;
       white-space: nowrap;
       color: var(--ink-main);
-      padding-bottom: 2px;
     }
 
-    /* شحطات مرتبة وموحدة */
-    .dash-input {
+    .line-input {
       flex: 1;
       border: none;
-      border-bottom: 2px dashed #5b6b80;
+      border-bottom: 1.5px dotted #6c7a8c;
       background: transparent;
       font-family: inherit;
       font-size: 14px;
       font-weight: 600;
       color: var(--ink-main);
-      padding: 3px 6px 4px;
+      padding: 3px 6px;
       outline: none;
       min-width: 0;
-      letter-spacing: 0.3px;
     }
 
-    .dash-input:focus {
+    .line-input:focus {
       border-bottom-style: solid;
       border-bottom-color: var(--accent);
     }
 
     .terms-box {
-      margin-top: 10px;
-      margin-bottom: 20px;
+      margin-top: 12px;
+      margin-bottom: 24px;
     }
 
     .terms-heading {
@@ -283,9 +251,9 @@
     }
 
     .terms-list {
-      margin: 0 0 12px;
-      padding-right: 20px;
-      padding-left: 20px;
+      margin: 0 0 14px;
+      padding-right: 18px;
+      padding-left: 18px;
       font-size: 13px;
       line-height: 1.75;
       color: var(--ink-main);
@@ -308,8 +276,8 @@
       flex-direction: column;
       align-items: flex-start;
       gap: 8px;
-      margin-top: 18px;
-      margin-bottom: 28px;
+      margin-top: 22px;
+      margin-bottom: 34px;
     }
 
     .sig-top-row {
@@ -323,7 +291,7 @@
       border-radius: 6px;
       background: #fafbfd;
       width: 250px;
-      height: 80px;
+      height: 82px;
       position: relative;
     }
 
@@ -341,12 +309,12 @@
       color: var(--ink-muted);
     }
 
-    /* تذييل العنوان مع مسافة أمان واضحة بعيداً عن الزخرفة السفلية */
+    /* تذييل العنوان والهواتف مع مسافة أمان واضحة بعيداً عن الزخرفة السفلية */
     .footer-info {
-      margin-top: 32px;
+      margin-top: 36px;
       padding-top: 14px;
-      padding-left: 118px;
-      padding-right: 20px;
+      padding-left: 115px;
+      padding-right: 24px;
       border-top: 1px solid var(--line-soft);
       display: flex;
       justify-content: space-between;
@@ -357,8 +325,8 @@
     }
 
     body[data-lang="en"] .footer-info {
-      padding-left: 20px;
-      padding-right: 118px;
+      padding-left: 24px;
+      padding-right: 115px;
     }
 
     .footer-col {
@@ -463,27 +431,17 @@
       line-height: 1.5;
     }
 
-    @media (max-width: 760px) {
+    @media (max-width: 720px) {
       .sheet {
-        padding: 26px 18px 80px 18px;
+        padding: 28px 20px 84px 20px;
         min-height: auto;
       }
 
       body[data-lang="en"] .sheet {
-        padding: 26px 18px 80px 18px;
+        padding: 28px 20px 84px 20px;
       }
 
-      .cert-header {
-        grid-template-columns: 1fr;
-        text-align: center;
-      }
-
-      .header-side-ar,
-      .header-side-en {
-        justify-content: center;
-      }
-
-      .meta-layout {
+      .meta-grid {
         grid-template-columns: 1fr;
       }
 
@@ -500,8 +458,8 @@
       }
 
       .geo-bottom-left {
-        width: 92px;
-        height: 66px;
+        width: 96px;
+        height: 70px;
         opacity: 0.45;
       }
     }
@@ -532,28 +490,28 @@
         box-shadow: none !important;
         border: none !important;
         border-radius: 0 !important;
-        padding: 18px 24px 44px 54px !important;
+        padding: 20px 26px 46px 56px !important;
         min-height: auto !important;
       }
 
       body[data-lang="en"] .sheet {
-        padding: 18px 54px 44px 24px !important;
+        padding: 20px 56px 46px 26px !important;
       }
 
       .geo-bottom-left {
-        width: 90px;
-        height: 66px;
+        width: 92px;
+        height: 68px;
       }
 
       .footer-info {
-        padding-left: 84px !important;
+        padding-left: 82px !important;
         padding-right: 16px !important;
-        margin-top: 20px;
+        margin-top: 22px;
       }
 
       body[data-lang="en"] .footer-info {
         padding-left: 16px !important;
-        padding-right: 84px !important;
+        padding-right: 82px !important;
       }
     }
   </style>
@@ -580,71 +538,64 @@
   <div class="sheet-container">
     <div class="sheet" id="warrantySheet">
       <!-- زخرفة هندسية علوية يمين -->
-      <svg class="geo-top-right" viewBox="0 0 190 130" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <line x1="115" y1="0" x2="115" y2="85" stroke="#1f2d3d" stroke-width="1.3" />
-        <line x1="145" y1="0" x2="145" y2="60" stroke="#1f2d3d" stroke-width="1.3" />
-        <line x1="172" y1="0" x2="172" y2="38" stroke="#1f2d3d" stroke-width="1.3" />
-        <line x1="90" y1="48" x2="190" y2="48" stroke="#1f2d3d" stroke-width="1.3" />
-        <line x1="115" y1="74" x2="190" y2="74" stroke="#1f2d3d" stroke-width="1.3" />
-        <rect x="145" y="48" width="27" height="26" stroke="#1f2d3d" stroke-width="1.3" />
+      <svg class="geo-top-right" viewBox="0 0 210 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="120" y1="0" x2="120" y2="95" stroke="#1f2d3d" stroke-width="1.3" />
+        <line x1="155" y1="0" x2="155" y2="68" stroke="#1f2d3d" stroke-width="1.3" />
+        <line x1="185" y1="0" x2="185" y2="42" stroke="#1f2d3d" stroke-width="1.3" />
+        <line x1="95" y1="55" x2="210" y2="55" stroke="#1f2d3d" stroke-width="1.3" />
+        <line x1="120" y1="85" x2="210" y2="85" stroke="#1f2d3d" stroke-width="1.3" />
+        <rect x="155" y="55" width="30" height="30" stroke="#1f2d3d" stroke-width="1.3" />
       </svg>
 
       <!-- زخرفة هندسية سفلية يسار مبعدة بوضوح -->
-      <svg class="geo-bottom-left" viewBox="0 0 145 105" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <line x1="20" y1="38" x2="20" y2="105" stroke="#1f2d3d" stroke-width="1.3" />
-        <line x1="44" y1="60" x2="44" y2="105" stroke="#1f2d3d" stroke-width="1.3" />
-        <line x1="0" y1="70" x2="64" y2="70" stroke="#1f2d3d" stroke-width="1.3" />
-        <line x1="0" y1="88" x2="50" y2="88" stroke="#1f2d3d" stroke-width="1.3" />
-        <rect x="20" y="70" width="24" height="18" stroke="#1f2d3d" stroke-width="1.3" />
+      <svg class="geo-bottom-left" viewBox="0 0 150 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="22" y1="42" x2="22" y2="110" stroke="#1f2d3d" stroke-width="1.3" />
+        <line x1="46" y1="64" x2="46" y2="110" stroke="#1f2d3d" stroke-width="1.3" />
+        <line x1="0" y1="74" x2="68" y2="74" stroke="#1f2d3d" stroke-width="1.3" />
+        <line x1="0" y1="92" x2="54" y2="92" stroke="#1f2d3d" stroke-width="1.3" />
+        <rect x="22" y="74" width="24" height="18" stroke="#1f2d3d" stroke-width="1.3" />
       </svg>
 
       <div class="sheet-content">
-        <div class="cert-header">
-          <div class="header-side-ar">
-            <div class="brand-badge">Ai STORE</div>
+        <div class="brand-header">
+          <div>
+            <h1 class="brand-title">Ai STORE</h1>
+            <div class="doc-title-ar" id="docTitleMain">شهادة ضمان</div>
+            <div class="doc-title-en" id="docTitleSub">WARRANTY</div>
           </div>
-          <div class="center-title-wrap">
-            <h1 class="doc-title-main" id="docTitleMain">شهادة ضمان</h1>
-            <div class="doc-title-sub" id="docTitleSub">WARRANTY</div>
-          </div>
-          <div class="header-side-en"></div>
         </div>
 
-        <div class="meta-layout">
-          <!-- عمود يمين: شحطات متساوية ومرتبة -->
-          <div class="col-stack">
-            <div class="field-row">
-              <span class="field-label" id="lblCustomer">إسم الزبون:</span>
-              <input type="text" class="dash-input" id="customerName" />
-            </div>
-            <div class="field-row">
-              <span class="field-label" id="lblDeviceType">نوع الجهاز:</span>
-              <input type="text" class="dash-input" id="deviceType" />
-            </div>
-            <div class="field-row">
-              <span class="field-label" id="lblSerial">الرقم التسلسلي:</span>
-              <input type="text" class="dash-input" id="serialNumber" />
-            </div>
-            <div class="field-row">
-              <span class="field-label" id="lblPhone">الهاتف:</span>
-              <input type="text" class="dash-input" id="customerPhone" />
-            </div>
+        <div class="meta-grid">
+          <div class="field-row">
+            <span class="field-label" id="lblCustomer">إسم الزبون:</span>
+            <input type="text" class="line-input" id="customerName" />
+          </div>
+          <div class="field-row">
+            <span class="field-label" id="lblPurchaseDate">تاريخ الشراء:</span>
+            <input type="text" class="line-input" id="purchaseDate" placeholder="DD / MM / YYYY" />
           </div>
 
-          <!-- عمود يسار: التاريخ والبائع ومدة الضمان -->
-          <div class="col-stack">
-            <div class="field-row">
-              <span class="field-label" id="lblPurchaseDate">تاريخ الشراء:</span>
-              <input type="text" class="dash-input" id="purchaseDate" placeholder="DD / MM / YYYY" />
-            </div>
-            <div class="field-row">
-              <span class="field-label" id="lblSeller">البائع:</span>
-              <input type="text" class="dash-input" id="sellerName" />
-            </div>
-            <div class="field-row">
-              <span class="field-label" id="lblDuration">مدة الضمان:</span>
-              <input type="text" class="dash-input" id="warrantyDuration" />
-            </div>
+          <div class="field-row">
+            <span class="field-label" id="lblDeviceType">نوع الجهاز:</span>
+            <input type="text" class="line-input" id="deviceType" />
+          </div>
+          <div class="field-row">
+            <span class="field-label" id="lblSeller">البائع:</span>
+            <input type="text" class="line-input" id="sellerName" />
+          </div>
+
+          <div class="field-row">
+            <span class="field-label" id="lblSerial">الرقم التسلسلي:</span>
+            <input type="text" class="line-input" id="serialNumber" />
+          </div>
+          <div class="field-row">
+            <span class="field-label" id="lblDuration">مدة الضمان:</span>
+            <input type="text" class="line-input" id="warrantyDuration" />
+          </div>
+
+          <div class="field-row">
+            <span class="field-label" id="lblPhone">الهاتف:</span>
+            <input type="text" class="line-input" id="customerPhone" />
           </div>
         </div>
 
@@ -671,7 +622,7 @@
             <button type="button" class="btn-danger no-print" id="btnClearSig" onclick="clearSignature()">مسح التوقيع</button>
           </div>
           <div class="sig-canvas-box">
-            <canvas id="sigCanvas" width="500" height="160"></canvas>
+            <canvas id="sigCanvas" width="500" height="164"></canvas>
           </div>
           <div class="sig-note" id="lblSigAgree">يعتبر توقيع الزبون موافقة على جميع شروط الضمان.</div>
         </div>
@@ -691,7 +642,7 @@
     </div>
   </div>
 
-  <!-- نافذة تسجيل الدخول -->
+  <!-- نافذة تسجيل الدخول والقفل -->
   <div class="modal-backdrop" id="authModal">
     <div class="modal-card" style="max-width: 390px;">
       <div class="modal-header">
@@ -743,25 +694,22 @@
     </div>
   </div>
 
-  <!-- نافذة الحماية: تغيير اسم المستخدم والرقم السري -->
+  <!-- نافذة الحماية وتغيير اسم المستخدم والرقم السري -->
   <div class="modal-backdrop" id="securityModal">
     <div class="modal-card" style="max-width: 440px;">
       <div class="modal-header">
-        <h3 class="modal-title" id="securityModalTitle">الحماية - تغيير اسم المستخدم والرقم السري</h3>
+        <h3 class="modal-title" id="securityModalTitle">إعدادات الحماية - تغيير اسم المستخدم والرقم السري</h3>
         <button type="button" onclick="closeModal('securityModal')">✕</button>
       </div>
-      <p style="margin: 0 0 12px; font-size: 12.5px; color: var(--ink-muted);">
-        عدّل اسم المستخدم أو الرقم السري في أي وقت (مثلاً عند تغيير موظف) وسيتم حفظها مباشرة ومنع الدخول بالبيانات القديمة.
-      </p>
       <div class="form-group">
-        <label for="newAdminUsername">اسم المستخدم (Username)</label>
-        <input type="text" id="newAdminUsername" class="form-control" placeholder="مثال: admin" />
+        <label for="newAdminUsername">اسم المستخدم الجديد</label>
+        <input type="text" id="newAdminUsername" class="form-control" />
       </div>
       <div class="form-group">
-        <label for="newAdminPassword">الرقم السري (Password)</label>
-        <input type="text" id="newAdminPassword" class="form-control" placeholder="أدخل الرقم السري الجديد" />
+        <label for="newAdminPassword">الرقم السري الجديد</label>
+        <input type="text" id="newAdminPassword" class="form-control" />
       </div>
-      <button type="button" class="btn-primary" style="width: 100%;" onclick="saveCredentialsToCloud()">حفظ وتحديث بيانات الدخول</button>
+      <button type="button" class="btn-primary" onclick="saveCredentialsToCloud()">حفظ اسم المستخدم والرقم السري</button>
     </div>
   </div>
 
@@ -779,6 +727,7 @@
       limit
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
+    // إعدادات مشروع Firebase الخاص بـ Ai STORE
     const firebaseConfig = {
       apiKey: "AIzaSyD-placeholder",
       authDomain: "ai-store-e2cc5.firebaseapp.com",
@@ -928,6 +877,7 @@
       });
     }
 
+    // التوقيع الرقمي
     const canvas = document.getElementById("sigCanvas");
     const ctx = canvas.getContext("2d");
     let drawing = false;
@@ -989,6 +939,7 @@
       img.src = dataUrl;
     }
 
+    // المصادقة والقفل
     function showAuthModal() {
       document.getElementById("loginUsername").value = "";
       document.getElementById("loginPassword").value = "";
@@ -1058,6 +1009,7 @@
       };
     }
 
+    // زر واحد: حفظ على السحابة أولاً ثم الانتقال مباشرة إلى الطباعة / حفظ PDF
     window.saveAndPrintWarranty = async function () {
       const payload = collectWarrantyPayload();
       const btn = document.getElementById("btnSaveAndPrint");
@@ -1093,6 +1045,7 @@
       }
     };
 
+    // البحث في الكفالات
     window.openSearchModal = async function () {
       document.getElementById("searchModal").classList.add("open");
       document.getElementById("searchInput").value = "";
@@ -1167,6 +1120,7 @@
       window.closeModal("searchModal");
     };
 
+    // شروط الكفالة
     window.openTermsModal = function () {
       const currentLis = Array.from(document.querySelectorAll("#exclusionsList li")).map((li) => li.textContent);
       const currentNotes = Array.from(document.querySelectorAll("#generalNotesBox p")).map((p) =>
@@ -1203,6 +1157,7 @@
       window.closeModal("termsModal");
     };
 
+    // الحماية وتغيير اسم المستخدم والرقم السري
     window.openSecurityModal = function () {
       document.getElementById("newAdminUsername").value = authCreds.username;
       document.getElementById("newAdminPassword").value = authCreds.password;
@@ -1228,8 +1183,7 @@
         }
       }
       window.closeModal("securityModal");
-      alert("تم حفظ اسم المستخدم والرقم السري الجديد بنجاح. سيتم قفل الجلسة لتسجيل الدخول بالبيانات الجديدة.");
-      window.lockSystem();
+      alert("تم تحديث اسم المستخدم والرقم السري بنجاح");
     };
 
     function escapeHtml(str) {
