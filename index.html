@@ -3,260 +3,295 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ai STORE - شهادة ضمان | Warranty</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <title>Ai STORE | شهادة ضمان - Warranty</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-page: #eef1f5;
-      --paper-w: 210mm;
-      --paper-h: 297mm;
-      --ink: #111315;
-      --muted: #5a626a;
-      --line: #22262a;
-      --accent: #0f172a;
-      --danger: #b91c1c;
+      --bg-page: #eef2f5;
+      --paper-bg: #ffffff;
+      --ink-main: #18222f;
+      --ink-muted: #556273;
+      --line-soft: #d7dfe8;
+      --line-strong: #233042;
+      --geo-stroke: #1f2d3d;
+      --accent: #0f6b5b;
+      --accent-dark: #0a4e42;
+      --danger: #b42318;
+      --ok: #157347;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
-    body {
+    html, body {
       margin: 0;
-      padding: 16px;
+      padding: 0;
       background: var(--bg-page);
-      color: var(--ink);
+      color: var(--ink-main);
       font-family: 'Cairo', 'Inter', sans-serif;
     }
 
-    body[dir="ltr"] {
+    body[data-lang="en"] {
+      direction: ltr;
       font-family: 'Inter', 'Cairo', sans-serif;
     }
 
+    .topbar-wrap {
+      max-width: 980px;
+      margin: 16px auto 10px;
+      padding: 0 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
     .toolbar {
-      max-width: 920px;
-      margin: 0 auto 14px;
       background: #ffffff;
-      border: 1px solid #d5dbe2;
+      border: 1px solid var(--line-soft);
       border-radius: 12px;
-      padding: 10px 14px;
+      padding: 10px 12px;
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
       align-items: center;
       justify-content: space-between;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
     }
 
-    .toolbar-group {
+    .btn-group {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
       align-items: center;
+      gap: 8px;
     }
 
-    .btn {
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      color: #0f172a;
-      padding: 7px 12px;
-      border-radius: 8px;
+    button {
+      border: 1px solid var(--line-soft);
+      background: #ffffff;
+      color: var(--ink-main);
       font-family: inherit;
       font-size: 13px;
       font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 8px;
       cursor: pointer;
       transition: 0.15s ease;
     }
 
-    .btn:hover { background: #e2e8f0; }
-    .btn-primary { background: #0f172a; color: #fff; border-color: #0f172a; }
-    .btn-primary:hover { background: #1e293b; }
-    .btn-success { background: #15803d; color: #fff; border-color: #15803d; }
-    .btn-success:hover { background: #166534; }
-    .btn-danger { background: #fff; color: var(--danger); border-color: #fca5a5; }
-    .btn-danger:hover { background: #fef2f2; }
+    button:hover {
+      background: #f5f8fa;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+    }
+
+    .btn-danger {
+      background: #fff5f5;
+      border-color: #f3c2c2;
+      color: var(--danger);
+    }
 
     .status-pill {
       font-size: 12px;
       font-weight: 700;
-      padding: 5px 10px;
+      padding: 6px 12px;
       border-radius: 999px;
-      background: #ecfdf5;
-      color: #166534;
-      border: 1px solid #bbf7d0;
+      background: #e9f7f2;
+      color: var(--accent-dark);
+      border: 1px solid #bce5d6;
     }
 
-    .sheet-wrap {
-      display: flex;
-      justify-content: center;
-      overflow-x: auto;
-      padding-bottom: 24px;
+    .status-pill.error {
+      background: #fef2f2;
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+
+    .sheet-container {
+      max-width: 920px;
+      margin: 0 auto 30px;
+      padding: 0 12px;
     }
 
     .sheet {
       position: relative;
-      width: var(--paper-w);
-      min-height: var(--paper-h);
-      background: #ffffff;
-      padding: 14mm 15mm 14mm;
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+      background: var(--paper-bg);
+      border: 1px solid var(--line-soft);
+      border-radius: 6px;
+      padding: 42px 46px 92px 68px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
       overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      min-height: 1080px;
     }
 
-    /* Decorative geometric lines matching reference */
-    .geo-tr {
+    body[data-lang="en"] .sheet {
+      padding: 42px 68px 92px 46px;
+    }
+
+    /* الزخرفة الهندسية العلوية */
+    .geo-top-right {
       position: absolute;
       top: 0;
       right: 0;
-      width: 150px;
+      width: 210px;
       height: 150px;
       pointer-events: none;
+      z-index: 1;
     }
 
-    .geo-bl {
+    /* الزخرفة الهندسية السفلية - مبعدة بوضوح عن نص العنوان */
+    .geo-bottom-left {
       position: absolute;
       bottom: 0;
       left: 0;
-      width: 170px;
-      height: 150px;
+      width: 150px;
+      height: 110px;
       pointer-events: none;
+      z-index: 1;
+    }
+
+    .sheet-content {
+      position: relative;
+      z-index: 2;
     }
 
     .brand-header {
-      text-align: center;
-      position: relative;
-      z-index: 2;
-      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      margin-bottom: 24px;
     }
 
-    .brand-name {
+    .brand-title {
       font-size: 32px;
       font-weight: 800;
-      letter-spacing: 1px;
-      line-height: 1.1;
-      color: #090b0d;
+      letter-spacing: 0.5px;
+      margin: 0;
+      color: var(--ink-main);
     }
 
-    .cert-title-ar {
+    .doc-title-ar {
       font-size: 22px;
       font-weight: 800;
-      margin-top: 4px;
-      line-height: 1.2;
+      margin: 4px 0 2px;
+      color: var(--ink-main);
     }
 
-    .cert-title-en {
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 3px;
-      color: #334155;
-      margin-top: 2px;
-    }
-
-    .fields-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px 22px;
-      margin: 10px 0 10px;
-      position: relative;
-      z-index: 2;
+    .doc-title-en {
       font-size: 13px;
       font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 28px;
+      margin-bottom: 22px;
+      align-items: end;
     }
 
     .field-row {
       display: flex;
-      align-items: flex-end;
-      gap: 6px;
-      min-height: 24px;
+      align-items: center;
+      gap: 8px;
+      min-height: 30px;
     }
 
     .field-label {
+      font-weight: 700;
+      font-size: 14px;
       white-space: nowrap;
-      color: #111827;
+      color: var(--ink-main);
     }
 
-    .field-input {
+    .line-input {
       flex: 1;
       border: none;
-      border-bottom: 1.5px dotted #334155;
+      border-bottom: 1.5px dotted #6c7a8c;
       background: transparent;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 600;
-      color: #0f172a;
-      padding: 1px 4px;
+      color: var(--ink-main);
+      padding: 3px 6px;
       outline: none;
       min-width: 0;
     }
 
-    .field-input:focus {
+    .line-input:focus {
       border-bottom-style: solid;
-      border-bottom-color: #0f172a;
-      background: #f8fafc;
+      border-bottom-color: var(--accent);
     }
 
     .terms-box {
-      position: relative;
-      z-index: 2;
-      font-size: 12.2px;
-      line-height: 1.55;
-      color: #111827;
+      margin-top: 12px;
+      margin-bottom: 24px;
     }
 
     .terms-heading {
+      font-size: 15px;
       font-weight: 800;
-      font-size: 13px;
-      margin-bottom: 4px;
+      margin: 0 0 8px;
+      color: var(--ink-main);
     }
 
     .terms-list {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .terms-list li {
-      margin-bottom: 3px;
+      margin: 0 0 14px;
+      padding-right: 18px;
+      padding-left: 18px;
+      font-size: 13px;
+      line-height: 1.75;
+      color: var(--ink-main);
     }
 
     .terms-notes {
-      margin-top: 8px;
-      padding-top: 6px;
-      border-top: 1px solid #e2e8f0;
-      font-weight: 600;
-      font-size: 12px;
-      line-height: 1.55;
+      font-size: 12.5px;
+      line-height: 1.8;
+      color: var(--ink-main);
+      border-top: 1px dashed var(--line-soft);
+      padding-top: 10px;
     }
 
-    .terms-notes div {
-      margin-bottom: 2px;
+    .terms-notes p {
+      margin: 3px 0;
     }
 
     .sig-section {
-      position: relative;
-      z-index: 2;
-      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      margin-top: 22px;
+      margin-bottom: 34px;
     }
 
-    .sig-top {
+    .sig-top-row {
       display: flex;
       align-items: center;
       gap: 12px;
-      flex-wrap: wrap;
     }
 
-    .sig-label {
-      font-size: 13px;
-      font-weight: 800;
-    }
-
-    .sig-canvas-wrap {
-      border: 1px dashed #475569;
-      border-radius: 8px;
-      background: #fafafa;
-      width: 260px;
-      height: 68px;
+    .sig-canvas-box {
+      border: 1.5px dashed #8b9bb0;
+      border-radius: 6px;
+      background: #fafbfd;
+      width: 250px;
+      height: 82px;
       position: relative;
     }
 
@@ -268,64 +303,83 @@
       cursor: crosshair;
     }
 
-    .sig-caption {
-      font-size: 11.5px;
+    .sig-note {
+      font-size: 12px;
       font-weight: 700;
-      margin-top: 4px;
-      color: #1e293b;
+      color: var(--ink-muted);
     }
 
+    /* تذييل العنوان والهواتف مع مسافة أمان واضحة بعيداً عن الزخرفة السفلية */
     .footer-info {
-      position: relative;
-      z-index: 2;
-      margin-top: 10px;
-      padding-top: 8px;
-      border-top: 1px solid #cbd5e1;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4px 16px;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #0f172a;
-      direction: ltr;
-      text-align: left;
+      margin-top: 36px;
+      padding-top: 14px;
+      padding-left: 115px;
+      padding-right: 24px;
+      border-top: 1px solid var(--line-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      font-size: 12.5px;
+      line-height: 1.7;
     }
 
-    .footer-span-2 {
-      grid-column: span 2;
+    body[data-lang="en"] .footer-info {
+      padding-left: 24px;
+      padding-right: 115px;
     }
 
-    /* Auth Lock Screen */
-    .lock-overlay {
+    .footer-col {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .footer-strong {
+      font-weight: 800;
+      color: var(--ink-main);
+    }
+
+    /* النوافذ المنبثقة */
+    .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.88);
-      display: flex;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
       align-items: center;
       justify-content: center;
-      z-index: 1000;
       padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
     }
 
     .modal-card {
       width: 100%;
-      max-width: 460px;
-      background: #fff;
+      max-width: 560px;
+      background: #ffffff;
       border-radius: 14px;
       padding: 20px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
-    }
-
-    .modal-card.wide {
-      max-width: 680px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
       max-height: 88vh;
       overflow-y: auto;
     }
 
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--line-soft);
+      padding-bottom: 10px;
+    }
+
     .modal-title {
-      font-size: 18px;
+      margin: 0;
+      font-size: 17px;
       font-weight: 800;
-      margin: 0 0 12px;
     }
 
     .form-group {
@@ -336,38 +390,35 @@
       display: block;
       font-size: 13px;
       font-weight: 700;
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
 
     .form-control {
       width: 100%;
-      padding: 8px 10px;
+      padding: 9px 11px;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 13.5px;
     }
 
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 900;
-      padding: 16px;
+    textarea.form-control {
+      min-height: 150px;
+      resize: vertical;
+      line-height: 1.7;
     }
 
-    .modal-backdrop.open {
+    .search-results {
+      margin-top: 12px;
       display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
     .result-item {
-      border: 1px solid #e2e8f0;
+      border: 1px solid var(--line-soft);
       border-radius: 10px;
       padding: 10px 12px;
-      margin-bottom: 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -375,483 +426,496 @@
       background: #f8fafc;
     }
 
-    .term-edit-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 8px;
-      align-items: center;
+    .result-meta {
+      font-size: 12.5px;
+      line-height: 1.5;
     }
 
-    .no-print { }
+    @media (max-width: 720px) {
+      .sheet {
+        padding: 28px 20px 84px 20px;
+        min-height: auto;
+      }
 
-    @page {
-      size: A4 portrait;
-      margin: 0;
+      body[data-lang="en"] .sheet {
+        padding: 28px 20px 84px 20px;
+      }
+
+      .meta-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-info {
+        flex-direction: column;
+        padding-left: 0;
+        padding-right: 0;
+        gap: 10px;
+      }
+
+      body[data-lang="en"] .footer-info {
+        padding-left: 0;
+        padding-right: 0;
+      }
+
+      .geo-bottom-left {
+        width: 96px;
+        height: 70px;
+        opacity: 0.45;
+      }
     }
 
     @media print {
-      body {
-        background: #fff;
-        padding: 0;
-        margin: 0;
+      @page {
+        size: A4 portrait;
+        margin: 8mm;
       }
-      .no-print, .lock-overlay, .modal-backdrop, .toolbar {
+
+      body {
+        background: #ffffff !important;
+      }
+
+      .topbar-wrap,
+      .modal-backdrop,
+      .no-print {
         display: none !important;
       }
-      .sheet-wrap {
-        padding: 0;
+
+      .sheet-container {
+        max-width: 100%;
         margin: 0;
-        display: block;
+        padding: 0;
       }
+
       .sheet {
-        width: 210mm;
-        height: 297mm;
-        min-height: 297mm;
-        box-shadow: none;
-        padding: 12mm 14mm 12mm;
-        page-break-after: avoid;
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        padding: 20px 26px 46px 56px !important;
+        min-height: auto !important;
+      }
+
+      body[data-lang="en"] .sheet {
+        padding: 20px 56px 46px 26px !important;
+      }
+
+      .geo-bottom-left {
+        width: 92px;
+        height: 68px;
+      }
+
+      .footer-info {
+        padding-left: 82px !important;
+        padding-right: 16px !important;
+        margin-top: 22px;
+      }
+
+      body[data-lang="en"] .footer-info {
+        padding-left: 16px !important;
+        padding-right: 82px !important;
       }
     }
   </style>
 </head>
-<body dir="rtl">
+<body data-lang="ar">
 
-  <!-- Lock Screen -->
-  <div id="lockScreen" class="lock-overlay">
-    <div class="modal-card">
-      <h2 class="modal-title" id="loginTitle">تسجيل الدخول - Ai STORE</h2>
-      <form id="loginForm">
-        <div class="form-group">
-          <label id="lblLoginUser">اسم المستخدم</label>
-          <input type="text" id="loginUser" class="form-control" required autocomplete="username" />
-        </div>
-        <div class="form-group">
-          <label id="lblLoginPass">الرقم السري</label>
-          <input type="password" id="loginPass" class="form-control" required autocomplete="current-password" />
-        </div>
-        <div id="loginError" style="color:#b91c1c;font-size:12.5px;font-weight:700;margin-bottom:10px;display:none;"></div>
-        <button type="submit" class="btn btn-primary" style="width:100%;" id="btnLoginSubmit">دخول</button>
-      </form>
+  <div class="topbar-wrap no-print">
+    <div class="toolbar">
+      <div class="btn-group">
+        <button type="button" class="btn-primary" id="btnSaveAndPrint" onclick="saveAndPrintWarranty()">حفظ وطباعة / PDF</button>
+        <button type="button" onclick="openSearchModal()">بحث (الاسم / الشاصي)</button>
+        <button type="button" onclick="newWarranty()">كفالة جديدة</button>
+      </div>
+      <div class="btn-group">
+        <span class="status-pill" id="cloudStatus">متصل بالسحابة</span>
+        <button type="button" onclick="openTermsModal()">شروط الكفالة</button>
+        <button type="button" onclick="openSecurityModal()">الحماية</button>
+        <button type="button" id="btnLangToggle" onclick="toggleLanguage()">English</button>
+        <button type="button" class="btn-danger" onclick="lockSystem()">قفل</button>
+      </div>
     </div>
   </div>
 
-  <!-- Top Toolbar -->
-  <div class="toolbar no-print">
-    <div class="toolbar-group">
-      <button type="button" class="btn btn-success" id="btnSaveCloud" onclick="saveWarranty()">حفظ على السحابة</button>
-      <button type="button" class="btn btn-primary" id="btnPrint" onclick="window.print()">طباعة / حفظ PDF</button>
-      <button type="button" class="btn" id="btnSearchOpen" onclick="openSearchModal()">بحث (الاسم / الشاصي)</button>
-      <button type="button" class="btn" id="btnNew" onclick="resetForm()">كفالة جديدة</button>
-    </div>
-    <div class="toolbar-group">
-      <span class="status-pill" id="cloudStatus">جاهز</span>
-      <button type="button" class="btn" id="btnTermsOpen" onclick="openTermsModal()">شروط الكفالة</button>
-      <button type="button" class="btn" id="btnSecOpen" onclick="openSecModal()">الحماية</button>
-      <button type="button" class="btn" id="btnLang" onclick="toggleLang()">English</button>
-      <button type="button" class="btn btn-danger" id="btnLock" onclick="lockApp()">قفل</button>
-    </div>
-  </div>
-
-  <!-- A4 Portrait Warranty Sheet -->
-  <div class="sheet-wrap">
+  <div class="sheet-container">
     <div class="sheet" id="warrantySheet">
-      <!-- Top-Right Geometric Decoration -->
-      <svg class="geo-tr" viewBox="0 0 150 150" fill="none">
-        <path d="M22 0 V58 H150" stroke="#1e293b" stroke-width="1.5" />
-        <path d="M52 0 V32 H150" stroke="#1e293b" stroke-width="1.5" />
-        <path d="M110 0 V95 H150" stroke="#1e293b" stroke-width="1.5" />
-        <circle cx="22" cy="58" r="3" fill="#0f172a" />
-        <circle cx="110" cy="95" r="3" fill="#0f172a" />
+      <!-- زخرفة هندسية علوية يمين -->
+      <svg class="geo-top-right" viewBox="0 0 210 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="120" y1="0" x2="120" y2="95" stroke="#1f2d3d" stroke-width="1.3" />
+        <line x1="155" y1="0" x2="155" y2="68" stroke="#1f2d3d" stroke-width="1.3" />
+        <line x1="185" y1="0" x2="185" y2="42" stroke="#1f2d3d" stroke-width="1.3" />
+        <line x1="95" y1="55" x2="210" y2="55" stroke="#1f2d3d" stroke-width="1.3" />
+        <line x1="120" y1="85" x2="210" y2="85" stroke="#1f2d3d" stroke-width="1.3" />
+        <rect x="155" y="55" width="30" height="30" stroke="#1f2d3d" stroke-width="1.3" />
       </svg>
 
-      <div>
+      <!-- زخرفة هندسية سفلية يسار مبعدة بوضوح -->
+      <svg class="geo-bottom-left" viewBox="0 0 150 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="22" y1="42" x2="22" y2="110" stroke="#1f2d3d" stroke-width="1.3" />
+        <line x1="46" y1="64" x2="46" y2="110" stroke="#1f2d3d" stroke-width="1.3" />
+        <line x1="0" y1="74" x2="68" y2="74" stroke="#1f2d3d" stroke-width="1.3" />
+        <line x1="0" y1="92" x2="54" y2="92" stroke="#1f2d3d" stroke-width="1.3" />
+        <rect x="22" y="74" width="24" height="18" stroke="#1f2d3d" stroke-width="1.3" />
+      </svg>
+
+      <div class="sheet-content">
         <div class="brand-header">
-          <div class="brand-name">Ai STORE</div>
-          <div class="cert-title-ar" id="certTitleAr">شهادة ضمان</div>
-          <div class="cert-title-en">WARRANTY</div>
+          <div>
+            <h1 class="brand-title">Ai STORE</h1>
+            <div class="doc-title-ar" id="docTitleMain">شهادة ضمان</div>
+            <div class="doc-title-en" id="docTitleSub">WARRANTY</div>
+          </div>
         </div>
 
-        <div class="fields-grid">
+        <div class="meta-grid">
           <div class="field-row">
             <span class="field-label" id="lblCustomer">إسم الزبون:</span>
-            <input type="text" id="customerName" class="field-input" />
+            <input type="text" class="line-input" id="customerName" />
           </div>
           <div class="field-row">
-            <span class="field-label" id="lblDate">تاريخ الشراء:</span>
-            <input type="text" id="purchaseDate" class="field-input" placeholder="DD / MM / YYYY" />
+            <span class="field-label" id="lblPurchaseDate">تاريخ الشراء:</span>
+            <input type="text" class="line-input" id="purchaseDate" placeholder="DD / MM / YYYY" />
           </div>
 
           <div class="field-row">
-            <span class="field-label" id="lblDevice">نوع الجهاز:</span>
-            <input type="text" id="deviceType" class="field-input" />
+            <span class="field-label" id="lblDeviceType">نوع الجهاز:</span>
+            <input type="text" class="line-input" id="deviceType" />
           </div>
           <div class="field-row">
             <span class="field-label" id="lblSeller">البائع:</span>
-            <input type="text" id="sellerName" class="field-input" />
+            <input type="text" class="line-input" id="sellerName" />
           </div>
 
           <div class="field-row">
             <span class="field-label" id="lblSerial">الرقم التسلسلي:</span>
-            <input type="text" id="serialNumber" class="field-input" />
+            <input type="text" class="line-input" id="serialNumber" />
           </div>
           <div class="field-row">
-            <span class="field-label" id="lblPeriod">مدة الضمان:</span>
-            <input type="text" id="warrantyPeriod" class="field-input" />
+            <span class="field-label" id="lblDuration">مدة الضمان:</span>
+            <input type="text" class="line-input" id="warrantyDuration" />
           </div>
 
           <div class="field-row">
             <span class="field-label" id="lblPhone">الهاتف:</span>
-            <input type="text" id="customerPhone" class="field-input" />
+            <input type="text" class="line-input" id="customerPhone" />
           </div>
-          <div class="field-row"></div>
         </div>
 
         <div class="terms-box">
-          <div class="terms-heading" id="termsHeading">- الكفالة لا تشمل:</div>
-          <ul class="terms-list" id="termsList"></ul>
+          <div class="terms-heading" id="lblExclusionsTitle">- الكفالة لا تشمل:</div>
+          <ol class="terms-list" id="exclusionsList">
+            <li>الكسر والحرق والسوائل حتى لو كان الجهاز مضاد للمياه وفي حال وجود كسر أو حرق أو سوائل أو خدوش تُلغى الكفالة فوراً.</li>
+            <li>سوء استخدام الجهاز واستعمال شاحن غير الشاحن الأصلي.</li>
+            <li>خراب مدخل الشحن أو الشاحن أو السماعة ومرفقات الجهاز.</li>
+            <li>إغلاق الجهاز على حساب الـ GMAIL أو الـ ICLOUD.</li>
+            <li>تبديل الجهاز بعد خروجه من المعرض نهائياً.</li>
+          </ol>
 
-          <div class="terms-notes" id="termsNotes">
-            <div id="note1">- تقع مسؤولية الكفالة على الشركة وليس على المعرض وتقتصر مسؤولية المعرض فقط لتوصيل الجهاز الى الشركة للصيانة وارجاعه.</div>
-            <div id="note2">- فترة تواجد الجهاز في الصيانة على الكفالة ١٤ يوم وإذا كان الجهاز من منتجات شركة APPLE تكون الفترة ٤٥ يوم عمل.</div>
-            <div id="note3">- يقر الزبون بالموافقة على هذه الشروط والتوقيع عليها.</div>
+          <div class="terms-notes" id="generalNotesBox">
+            <p>- تقع مسؤولية الكفالة على الشركة وليس على المعرض وتقتصر مسؤولية المعرض فقط لتوصيل الجهاز إلى الشركة للصيانة.</p>
+            <p>- فترة تواجد الجهاز في الصيانة على الكفالة 14 يوم وإذا كان الجهاز من منتجات شركة APPLE تكون الفترة 45 يوم عمل.</p>
+            <p>- يقر الزبون بالموافقة على هذه الشروط والتوقيع عليها.</p>
           </div>
         </div>
 
         <div class="sig-section">
-          <div class="sig-top">
-            <span class="sig-label" id="lblSig">توقيع الزبون:</span>
-            <div class="sig-canvas-wrap">
-              <canvas id="sigCanvas" width="520" height="136"></canvas>
-            </div>
-            <button type="button" class="btn btn-danger no-print" id="btnClearSig" onclick="clearSignature()">مسح التوقيع</button>
+          <div class="sig-top-row">
+            <span class="field-label" id="lblSignature">توقيع الزبون:</span>
+            <button type="button" class="btn-danger no-print" id="btnClearSig" onclick="clearSignature()">مسح التوقيع</button>
           </div>
-          <div class="sig-caption" id="sigCaption">يعتبر توقيع الزبون موافقة على جميع شروط الضمان.</div>
+          <div class="sig-canvas-box">
+            <canvas id="sigCanvas" width="500" height="164"></canvas>
+          </div>
+          <div class="sig-note" id="lblSigAgree">يعتبر توقيع الزبون موافقة على جميع شروط الضمان.</div>
+        </div>
+
+        <div class="footer-info">
+          <div class="footer-col">
+            <span class="footer-strong">+972 566 266 366</span>
+            <span class="footer-strong">Ai Store</span>
+            <span>Beit Jala - Al Sahel St. Next to LC WAIKIKI</span>
+          </div>
+          <div class="footer-col">
+            <span class="footer-strong">02-2772666</span>
+            <span>ai.store26</span>
+          </div>
         </div>
       </div>
-
-      <div class="footer-info">
-        <div>+972 566 266 366</div>
-        <div>02-2772666</div>
-        <div>Ai Store</div>
-        <div>ai.store26</div>
-        <div class="footer-span-2">Beit Jala - Al Sahel St. Next to LC WAIKIKI</div>
-      </div>
-
-      <!-- Bottom-Left Geometric Decoration -->
-      <svg class="geo-bl" viewBox="0 0 170 150" fill="none">
-        <path d="M0 55 H115 V150" stroke="#1e293b" stroke-width="1.5" />
-        <path d="M0 85 H75 V150" stroke="#1e293b" stroke-width="1.5" />
-        <path d="M0 118 H42 V150" stroke="#1e293b" stroke-width="1.5" />
-        <circle cx="115" cy="55" r="3" fill="#0f172a" />
-        <circle cx="75" cy="85" r="3" fill="#0f172a" />
-      </svg>
     </div>
   </div>
 
-  <!-- Search Modal (Customer Name or Serial/Chassis Number ONLY) -->
+  <!-- نافذة تسجيل الدخول والقفل -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal-card" style="max-width: 390px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="authModalTitle">تسجيل الدخول - Ai STORE</h3>
+      </div>
+      <form onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="loginUsername" id="lblLoginUser">اسم المستخدم</label>
+          <input type="text" id="loginUsername" class="form-control" required autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword" id="lblLoginPass">الرقم السري</label>
+          <input type="password" id="loginPassword" class="form-control" required autocomplete="current-password" />
+        </div>
+        <div id="authErrorMsg" style="color: var(--danger); font-size: 12.5px; font-weight: 700; margin-bottom: 10px;"></div>
+        <button type="submit" class="btn-primary" style="width: 100%;" id="btnLoginSubmit">دخول</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة البحث -->
   <div class="modal-backdrop" id="searchModal">
-    <div class="modal-card wide">
-      <h3 class="modal-title" id="searchModalTitle">بحث عن كفالة (اسم الزبون أو رقم الشاصي فقط)</h3>
-      <div class="form-group">
-        <input type="text" id="searchInput" class="form-control" oninput="renderSearchResults()" placeholder="اكتب اسم الزبون أو رقم الشاصي / التسلسلي..." />
-      </div>
-      <div id="searchResults"></div>
-      <div style="text-align:end;margin-top:12px;">
-        <button type="button" class="btn" onclick="closeModal('searchModal')" id="btnCloseSearch">إغلاق</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Terms Editor Modal -->
-  <div class="modal-backdrop" id="termsModal">
-    <div class="modal-card wide">
-      <h3 class="modal-title" id="termsModalTitle">التحكم في شروط الكفالة</h3>
-      <div id="termsEditorList"></div>
-      <div class="form-group" style="margin-top:10px;">
-        <button type="button" class="btn" onclick="addTermRow()" id="btnAddTerm">+ إضافة شرط جديد</button>
-      </div>
-      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;">
-        <button type="button" class="btn" onclick="closeModal('termsModal')" id="btnCancelTerms">إلغاء</button>
-        <button type="button" class="btn btn-primary" onclick="saveTermsFromModal()" id="btnSaveTerms">حفظ الشروط</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Security Modal (Change Username & Password) -->
-  <div class="modal-backdrop" id="secModal">
     <div class="modal-card">
-      <h3 class="modal-title" id="secModalTitle">تغيير اسم المستخدم والرقم السري</h3>
-      <div class="form-group">
-        <label id="lblNewUser">اسم المستخدم الجديد</label>
-        <input type="text" id="newUserInput" class="form-control" />
+      <div class="modal-header">
+        <h3 class="modal-title" id="searchModalTitle">بحث في الكفالات (الاسم / الرقم التسلسلي / الهاتف)</h3>
+        <button type="button" onclick="closeModal('searchModal')">✕</button>
+      </div>
+      <input type="text" id="searchInput" class="form-control" placeholder="اكتب اسم الزبون أو رقم الشاصي..." oninput="performSearch()" />
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <!-- نافذة تعديل شروط الكفالة -->
+  <div class="modal-backdrop" id="termsModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="termsModalTitle">تعديل شروط الكفالة</h3>
+        <button type="button" onclick="closeModal('termsModal')">✕</button>
       </div>
       <div class="form-group">
-        <label id="lblNewPass">الرقم السري الجديد</label>
-        <input type="password" id="newPassInput" class="form-control" />
+        <label for="editExclusionsText">بنود "الكفالة لا تشمل" (كل بند في سطر)</label>
+        <textarea id="editExclusionsText" class="form-control"></textarea>
       </div>
-      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;">
-        <button type="button" class="btn" onclick="closeModal('secModal')" id="btnCancelSec">إلغاء</button>
-        <button type="button" class="btn btn-primary" onclick="saveCredentials()" id="btnSaveSec">حفظ بيانات الدخول</button>
+      <div class="form-group">
+        <label for="editNotesText">ملاحظات الضمان العامة (كل ملاحظة في سطر)</label>
+        <textarea id="editNotesText" class="form-control" style="min-height: 110px;"></textarea>
       </div>
+      <button type="button" class="btn-primary" onclick="saveTermsToCloud()">حفظ الشروط على السحابة</button>
+    </div>
+  </div>
+
+  <!-- نافذة الحماية وتغيير اسم المستخدم والرقم السري -->
+  <div class="modal-backdrop" id="securityModal">
+    <div class="modal-card" style="max-width: 440px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="securityModalTitle">إعدادات الحماية - تغيير اسم المستخدم والرقم السري</h3>
+        <button type="button" onclick="closeModal('securityModal')">✕</button>
+      </div>
+      <div class="form-group">
+        <label for="newAdminUsername">اسم المستخدم الجديد</label>
+        <input type="text" id="newAdminUsername" class="form-control" />
+      </div>
+      <div class="form-group">
+        <label for="newAdminPassword">الرقم السري الجديد</label>
+        <input type="text" id="newAdminPassword" class="form-control" />
+      </div>
+      <button type="button" class="btn-primary" onclick="saveCredentialsToCloud()">حفظ اسم المستخدم والرقم السري</button>
     </div>
   </div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
-      getFirestore, collection, doc, setDoc, getDoc, getDocs, query, orderBy
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      getDoc,
+      getDocs,
+      query,
+      orderBy,
+      limit
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
+    // إعدادات مشروع Firebase الخاص بـ Ai STORE
     const firebaseConfig = {
-      apiKey: "AIzaSyC1X6I6vwr2szJ638CjorHMp7-pzhoZ7gs",
+      apiKey: "AIzaSyD-placeholder",
       authDomain: "ai-store-e2cc5.firebaseapp.com",
       projectId: "ai-store-e2cc5",
-      storageBucket: "ai-store-e2cc5.firebasestorage.app",
-      messagingSenderId: "763368364441",
-      appId: "1:763368364441:web:f2dd13b1bd6b592ead1b08",
-      measurementId: "G-3XFJ3HED2E"
+      storageBucket: "ai-store-e2cc5.appspot.com",
+      messagingSenderId: "000000000000",
+      appId: "1:000000000000:web:0000000000000000"
     };
 
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
+    let db = null;
+    let cloudReady = false;
+    let currentWarrantyId = null;
+    let cachedWarranties = [];
+    let currentLang = "ar";
 
-    const DEFAULT_TERMS_AR = [
-      "١. الكسر والحرق والسوائل حتى لو كان الجهاز مضاد للمياه وفي حال وجود كسر أو حرق أو سوائل أو خدوش تلغى الكفالة فوراً.",
-      "٢. سوء استخدام الجهاز واستعمال شاحن غير الشاحن الأصلي.",
-      "٣. خراب مدخل الشحن أو الشاحن أو السماعة ومرفقات الجهاز.",
-      "٤. إغلاق الجهاز على حساب الـ GMAIL أو الـ ICLOUD.",
-      "٥. تبديل الجهاز بعد خروجه من المعرض نهائياً."
-    ];
+    let authCreds = {
+      username: "admin",
+      password: "1234"
+    };
 
-    const DEFAULT_TERMS_EN = [
-      "1. Breakage, burn, and liquid damage even if water-resistant; any break, burn, liquid, or scratch voids warranty immediately.",
-      "2. Misuse of the device and using a non-original charger.",
-      "3. Damage to charging port, charger, earpiece, or accessories.",
-      "4. Device locked to GMAIL or ICLOUD account.",
-      "5. Device replacement is final once it leaves the store."
-    ];
+    const defaultTerms = {
+      exclusions: [
+        "الكسر والحرق والسوائل حتى لو كان الجهاز مضاد للمياه وفي حال وجود كسر أو حرق أو سوائل أو خدوش تُلغى الكفالة فوراً.",
+        "سوء استخدام الجهاز واستعمال شاحن غير الشاحن الأصلي.",
+        "خراب مدخل الشحن أو الشاحن أو السماعة ومرفقات الجهاز.",
+        "إغلاق الجهاز على حساب الـ GMAIL أو الـ ICLOUD.",
+        "تبديل الجهاز بعد خروجه من المعرض نهائياً."
+      ],
+      notes: [
+        "تقع مسؤولية الكفالة على الشركة وليس على المعرض وتقتصر مسؤولية المعرض فقط لتوصيل الجهاز إلى الشركة للصيانة.",
+        "فترة تواجد الجهاز في الصيانة على الكفالة 14 يوم وإذا كان الجهاز من منتجات شركة APPLE تكون الفترة 45 يوم عمل.",
+        "يقر الزبون بالموافقة على هذه الشروط والتوقيع عليها."
+      ]
+    };
 
-    const I18N = {
+    const i18n = {
       ar: {
         dir: "rtl",
-        saveCloud: "حفظ على السحابة",
-        print: "طباعة / حفظ PDF",
-        search: "بحث (الاسم / الشاصي)",
-        newForm: "كفالة جديدة",
+        docTitleMain: "شهادة ضمان",
+        docTitleSub: "WARRANTY",
+        lblCustomer: "إسم الزبون:",
+        lblPurchaseDate: "تاريخ الشراء:",
+        lblDeviceType: "نوع الجهاز:",
+        lblSeller: "البائع:",
+        lblSerial: "الرقم التسلسلي:",
+        lblDuration: "مدة الضمان:",
+        lblPhone: "الهاتف:",
+        lblExclusionsTitle: "- الكفالة لا تشمل:",
+        lblSignature: "توقيع الزبون:",
+        btnClearSig: "مسح التوقيع",
+        lblSigAgree: "يعتبر توقيع الزبون موافقة على جميع شروط الضمان.",
+        saveAndPrint: "حفظ وطباعة / PDF",
+        searchBtn: "بحث (الاسم / الشاصي)",
+        newBtn: "كفالة جديدة",
         termsBtn: "شروط الكفالة",
-        secBtn: "الحماية",
+        securityBtn: "الحماية",
         langBtn: "English",
         lockBtn: "قفل",
-        certAr: "شهادة ضمان",
-        customer: "إسم الزبون:",
-        date: "تاريخ الشراء:",
-        device: "نوع الجهاز:",
-        seller: "البائع:",
-        serial: "الرقم التسلسلي:",
-        period: "مدة الضمان:",
-        phone: "الهاتف:",
-        termsHeading: "- الكفالة لا تشمل:",
-        note1: "- تقع مسؤولية الكفالة على الشركة وليس على المعرض وتقتصر مسؤولية المعرض فقط لتوصيل الجهاز الى الشركة للصيانة وارجاعه.",
-        note2: "- فترة تواجد الجهاز في الصيانة على الكفالة ١٤ يوم وإذا كان الجهاز من منتجات شركة APPLE تكون الفترة ٤٥ يوم عمل.",
-        note3: "- يقر الزبون بالموافقة على هذه الشروط والتوقيع عليها.",
-        sig: "توقيع الزبون:",
-        clearSig: "مسح التوقيع",
-        sigCaption: "يعتبر توقيع الزبون موافقة على جميع شروط الضمان.",
-        loginTitle: "تسجيل الدخول - Ai STORE",
-        loginUser: "اسم المستخدم",
-        loginPass: "الرقم السري",
-        loginSubmit: "دخول",
-        loginErr: "اسم المستخدم أو الرقم السري غير صحيح",
-        searchTitle: "بحث عن كفالة (اسم الزبون أو رقم الشاصي فقط)",
-        searchPlaceholder: "اكتب اسم الزبون أو رقم الشاصي / التسلسلي...",
-        close: "إغلاق",
-        termsTitle: "التحكم في شروط الكفالة",
-        addTerm: "+ إضافة شرط جديد",
-        cancel: "إلغاء",
-        saveTerms: "حفظ الشروط",
-        secTitle: "تغيير اسم المستخدم والرقم السري",
-        newUser: "اسم المستخدم الجديد",
-        newPass: "الرقم السري الجديد",
-        saveSec: "حفظ بيانات الدخول",
-        savedCloud: "تم الحفظ على السحابة",
-        loadedWarranty: "تم تحميل الكفالة"
+        connected: "متصل بالسحابة",
+        saving: "جاري الحفظ..."
       },
       en: {
         dir: "ltr",
-        saveCloud: "Save to Cloud",
-        print: "Print / Save PDF",
-        search: "Search (Name / Chassis)",
-        newForm: "New Warranty",
+        docTitleMain: "Warranty Certificate",
+        docTitleSub: "WARRANTY",
+        lblCustomer: "Customer Name:",
+        lblPurchaseDate: "Purchase Date:",
+        lblDeviceType: "Device Type:",
+        lblSeller: "Seller:",
+        lblSerial: "Serial / IMEI:",
+        lblDuration: "Warranty Period:",
+        lblPhone: "Phone:",
+        lblExclusionsTitle: "- Warranty Does Not Cover:",
+        lblSignature: "Customer Signature:",
+        btnClearSig: "Clear Signature",
+        lblSigAgree: "Customer signature confirms agreement to all warranty terms.",
+        saveAndPrint: "Save & Print / PDF",
+        searchBtn: "Search (Name / Serial)",
+        newBtn: "New Warranty",
         termsBtn: "Warranty Terms",
-        secBtn: "Security",
+        securityBtn: "Security",
         langBtn: "العربية",
         lockBtn: "Lock",
-        certAr: "WARRANTY CERTIFICATE",
-        customer: "Customer Name:",
-        date: "Purchase Date:",
-        device: "Device Type:",
-        seller: "Seller:",
-        serial: "Serial / Chassis No.:",
-        period: "Warranty Period:",
-        phone: "Phone:",
-        termsHeading: "- Warranty does not cover:",
-        note1: "- Warranty responsibility lies with the manufacturer/company, not the store; store responsibility is limited to sending and returning the device for service.",
-        note2: "- Service turnaround is 14 days, and 45 business days for APPLE products.",
-        note3: "- Customer acknowledges and agrees to these terms by signing.",
-        sig: "Customer Signature:",
-        clearSig: "Clear Signature",
-        sigCaption: "Customer signature is considered full acceptance of all warranty terms.",
-        loginTitle: "Sign In - Ai STORE",
-        loginUser: "Username",
-        loginPass: "Password",
-        loginSubmit: "Sign In",
-        loginErr: "Invalid username or password",
-        searchTitle: "Search Warranty (Customer Name or Chassis/Serial Only)",
-        searchPlaceholder: "Type customer name or chassis/serial number...",
-        close: "Close",
-        termsTitle: "Manage Warranty Terms",
-        addTerm: "+ Add New Term",
-        cancel: "Cancel",
-        saveTerms: "Save Terms",
-        secTitle: "Change Username & Password",
-        newUser: "New Username",
-        newPass: "New Password",
-        saveSec: "Save Credentials",
-        savedCloud: "Saved to Cloud",
-        loadedWarranty: "Warranty Loaded"
+        connected: "Cloud Connected",
+        saving: "Saving..."
       }
     };
 
-    let currentLang = "ar";
-    let currentDocId = null;
-    let credentials = { user: "admin", pass: "1234" };
-    let termsData = { ar: [...DEFAULT_TERMS_AR], en: [...DEFAULT_TERMS_EN] };
-    let cachedWarranties = [];
-
-    function setStatus(msg) {
+    function setStatus(text, isError = false) {
       const el = document.getElementById("cloudStatus");
-      if (el) el.textContent = msg;
+      el.textContent = text;
+      el.classList.toggle("error", Boolean(isError));
     }
 
-    async function loadCloudConfig() {
-      try {
-        const credSnap = await getDoc(doc(db, "aistore_meta", "credentials"));
-        if (credSnap.exists()) {
-          credentials = credSnap.data();
-        }
-        const termsSnap = await getDoc(doc(db, "aistore_meta", "terms"));
-        if (termsSnap.exists()) {
-          const d = termsSnap.data();
-          if (Array.isArray(d.ar) && Array.isArray(d.en)) {
-            termsData = d;
-          }
-        }
-      } catch (e) {
-        console.warn("Cloud config fallback:", e);
-      }
-      renderTerms();
+    function applyLanguage() {
+      const t = i18n[currentLang];
+      document.body.setAttribute("data-lang", currentLang);
+      document.documentElement.setAttribute("dir", t.dir);
+      document.documentElement.setAttribute("lang", currentLang);
+
+      document.getElementById("docTitleMain").textContent = t.docTitleMain;
+      document.getElementById("docTitleSub").textContent = t.docTitleSub;
+      document.getElementById("lblCustomer").textContent = t.lblCustomer;
+      document.getElementById("lblPurchaseDate").textContent = t.lblPurchaseDate;
+      document.getElementById("lblDeviceType").textContent = t.lblDeviceType;
+      document.getElementById("lblSeller").textContent = t.lblSeller;
+      document.getElementById("lblSerial").textContent = t.lblSerial;
+      document.getElementById("lblDuration").textContent = t.lblDuration;
+      document.getElementById("lblPhone").textContent = t.lblPhone;
+      document.getElementById("lblExclusionsTitle").textContent = t.lblExclusionsTitle;
+      document.getElementById("lblSignature").textContent = t.lblSignature;
+      document.getElementById("btnClearSig").textContent = t.btnClearSig;
+      document.getElementById("lblSigAgree").textContent = t.lblSigAgree;
+      document.getElementById("btnSaveAndPrint").textContent = t.saveAndPrint;
+      document.querySelector("button[onclick='openSearchModal()']").textContent = t.searchBtn;
+      document.querySelector("button[onclick='newWarranty()']").textContent = t.newBtn;
+      document.querySelector("button[onclick='openTermsModal()']").textContent = t.termsBtn;
+      document.querySelector("button[onclick='openSecurityModal()']").textContent = t.securityBtn;
+      document.getElementById("btnLangToggle").textContent = t.langBtn;
+      document.querySelector("button[onclick='lockSystem()']").textContent = t.lockBtn;
+      setStatus(t.connected, false);
     }
 
-    function renderTerms() {
-      const list = document.getElementById("termsList");
-      list.innerHTML = "";
-      const items = termsData[currentLang] || [];
-      items.forEach((t) => {
+    window.toggleLanguage = function () {
+      currentLang = currentLang === "ar" ? "en" : "ar";
+      applyLanguage();
+    };
+
+    function renderTerms(termsObj) {
+      const listEl = document.getElementById("exclusionsList");
+      const notesEl = document.getElementById("generalNotesBox");
+
+      listEl.innerHTML = "";
+      (termsObj.exclusions || defaultTerms.exclusions).forEach((item) => {
+        if (!item.trim()) return;
         const li = document.createElement("li");
-        li.textContent = t;
-        list.appendChild(li);
+        li.textContent = item.trim();
+        listEl.appendChild(li);
+      });
+
+      notesEl.innerHTML = "";
+      (termsObj.notes || defaultTerms.notes).forEach((note) => {
+        if (!note.trim()) return;
+        const p = document.createElement("p");
+        p.textContent = "- " + note.trim().replace(/^-\s*/, "");
+        notesEl.appendChild(p);
       });
     }
 
-    function applyLang() {
-      const t = I18N[currentLang];
-      document.body.dir = t.dir;
-      document.getElementById("btnSaveCloud").textContent = t.saveCloud;
-      document.getElementById("btnPrint").textContent = t.print;
-      document.getElementById("btnSearchOpen").textContent = t.search;
-      document.getElementById("btnNew").textContent = t.newForm;
-      document.getElementById("btnTermsOpen").textContent = t.termsBtn;
-      document.getElementById("btnSecOpen").textContent = t.secBtn;
-      document.getElementById("btnLang").textContent = t.langBtn;
-      document.getElementById("btnLock").textContent = t.lockBtn;
-      document.getElementById("certTitleAr").textContent = t.certAr;
-      document.getElementById("lblCustomer").textContent = t.customer;
-      document.getElementById("lblDate").textContent = t.date;
-      document.getElementById("lblDevice").textContent = t.device;
-      document.getElementById("lblSeller").textContent = t.seller;
-      document.getElementById("lblSerial").textContent = t.serial;
-      document.getElementById("lblPeriod").textContent = t.period;
-      document.getElementById("lblPhone").textContent = t.phone;
-      document.getElementById("termsHeading").textContent = t.termsHeading;
-      document.getElementById("note1").textContent = t.note1;
-      document.getElementById("note2").textContent = t.note2;
-      document.getElementById("note3").textContent = t.note3;
-      document.getElementById("lblSig").textContent = t.sig;
-      document.getElementById("btnClearSig").textContent = t.clearSig;
-      document.getElementById("sigCaption").textContent = t.sigCaption;
-      document.getElementById("loginTitle").textContent = t.loginTitle;
-      document.getElementById("lblLoginUser").textContent = t.loginUser;
-      document.getElementById("lblLoginPass").textContent = t.loginPass;
-      document.getElementById("btnLoginSubmit").textContent = t.loginSubmit;
-      document.getElementById("loginError").textContent = t.loginErr;
-      document.getElementById("searchModalTitle").textContent = t.searchTitle;
-      document.getElementById("searchInput").placeholder = t.searchPlaceholder;
-      document.getElementById("btnCloseSearch").textContent = t.close;
-      document.getElementById("termsModalTitle").textContent = t.termsTitle;
-      document.getElementById("btnAddTerm").textContent = t.addTerm;
-      document.getElementById("btnCancelTerms").textContent = t.cancel;
-      document.getElementById("btnSaveTerms").textContent = t.saveTerms;
-      document.getElementById("secModalTitle").textContent = t.secTitle;
-      document.getElementById("lblNewUser").textContent = t.newUser;
-      document.getElementById("lblNewPass").textContent = t.newPass;
-      document.getElementById("btnSaveSec").textContent = t.saveSec;
-      renderTerms();
-    }
-
-    window.toggleLang = function () {
-      currentLang = currentLang === "ar" ? "en" : "ar";
-      applyLang();
-    };
-
-    // Signature Pad
+    // التوقيع الرقمي
     const canvas = document.getElementById("sigCanvas");
     const ctx = canvas.getContext("2d");
-    ctx.strokeStyle = "#0f172a";
-    ctx.lineWidth = 3;
-    ctx.lineCap = "round";
-    ctx.lineJoin = "round";
     let drawing = false;
-    let hasSignature = false;
 
-    function getCanvasPos(e) {
+    function getCanvasPos(evt) {
       const rect = canvas.getBoundingClientRect();
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+      const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+      const scaleX = canvas.width / rect.width;
+      const scaleY = canvas.height / rect.height;
       return {
-        x: ((clientX - rect.left) / rect.width) * canvas.width,
-        y: ((clientY - rect.top) / rect.height) * canvas.height
+        x: (clientX - rect.left) * scaleX,
+        y: (clientY - rect.top) * scaleY
       };
     }
 
-    function startDraw(e) {
-      e.preventDefault();
+    function startDraw(evt) {
+      evt.preventDefault();
       drawing = true;
-      hasSignature = true;
-      const pos = getCanvasPos(e);
+      const pos = getCanvasPos(evt);
       ctx.beginPath();
       ctx.moveTo(pos.x, pos.y);
     }
 
-    function moveDraw(e) {
+    function moveDraw(evt) {
       if (!drawing) return;
-      e.preventDefault();
-      const pos = getCanvasPos(e);
+      evt.preventDefault();
+      const pos = getCanvasPos(evt);
+      ctx.lineWidth = 3.2;
+      ctx.lineCap = "round";
+      ctx.strokeStyle = "#111827";
       ctx.lineTo(pos.x, pos.y);
       ctx.stroke();
     }
 
     function endDraw() {
       drawing = false;
+      ctx.beginPath();
     }
 
     canvas.addEventListener("mousedown", startDraw);
@@ -863,192 +927,323 @@
 
     window.clearSignature = function () {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      hasSignature = false;
     };
 
-    function setSignatureFromDataUrl(dataUrl) {
+    function setSignatureDataUrl(dataUrl) {
       window.clearSignature();
       if (!dataUrl) return;
       const img = new Image();
       img.onload = () => {
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        hasSignature = true;
       };
       img.src = dataUrl;
     }
 
-    // Save & Load Warranties
-    window.saveWarranty = async function () {
-      const customerName = document.getElementById("customerName").value.trim();
-      const serialNumber = document.getElementById("serialNumber").value.trim();
-      if (!customerName && !serialNumber) {
-        alert(currentLang === "ar" ? "يرجى إدخال اسم الزبون أو الرقم التسلسلي/الشاصي." : "Please enter customer name or serial/chassis number.");
-        return;
+    // المصادقة والقفل
+    function showAuthModal() {
+      document.getElementById("loginUsername").value = "";
+      document.getElementById("loginPassword").value = "";
+      document.getElementById("authErrorMsg").textContent = "";
+      document.getElementById("authModal").classList.add("open");
+    }
+
+    window.lockSystem = function () {
+      sessionStorage.removeItem("aistore_unlocked");
+      showAuthModal();
+    };
+
+    window.handleLogin = function (e) {
+      e.preventDefault();
+      const u = document.getElementById("loginUsername").value.trim();
+      const p = document.getElementById("loginPassword").value.trim();
+      if (u === authCreds.username && p === authCreds.password) {
+        sessionStorage.setItem("aistore_unlocked", "1");
+        document.getElementById("authModal").classList.remove("open");
+      } else {
+        document.getElementById("authErrorMsg").textContent = "اسم المستخدم أو الرقم السري غير صحيح";
       }
-
-      const id = currentDocId || ("w_" + Date.now());
-      currentDocId = id;
-
-      const payload = {
-        id,
-        customerName,
-        purchaseDate: document.getElementById("purchaseDate").value.trim(),
-        deviceType: document.getElementById("deviceType").value.trim(),
-        sellerName: document.getElementById("sellerName").value.trim(),
-        serialNumber,
-        warrantyPeriod: document.getElementById("warrantyPeriod").value.trim(),
-        customerPhone: document.getElementById("customerPhone").value.trim(),
-        signature: hasSignature ? canvas.toDataURL("image/png") : "",
-        termsSnapshot: termsData[currentLang] || [],
-        updatedAt: Date.now()
-      };
-
-      setStatus(currentLang === "ar" ? "جاري الحفظ..." : "Saving...");
-      await setDoc(doc(db, "aistore_warranties", id), payload);
-      setStatus(I18N[currentLang].savedCloud);
-      alert(I18N[currentLang].savedCloud);
-    };
-
-    window.resetForm = function () {
-      currentDocId = null;
-      ["customerName", "purchaseDate", "deviceType", "sellerName", "serialNumber", "warrantyPeriod", "customerPhone"].forEach((id) => {
-        document.getElementById(id).value = "";
-      });
-      window.clearSignature();
-    };
-
-    // Search Modal (ONLY Customer Name or Serial/Chassis Number)
-    window.openSearchModal = async function () {
-      document.getElementById("searchModal").classList.add("open");
-      document.getElementById("searchInput").value = "";
-      setStatus(currentLang === "ar" ? "جاري التحميل..." : "Loading...");
-      const q = query(collection(db, "aistore_warranties"), orderBy("updatedAt", "desc"));
-      const snap = await getDocs(q);
-      cachedWarranties = snap.docs.map((d) => d.data());
-      setStatus(currentLang === "ar" ? "متصل بالسحابة" : "Cloud Connected");
-      renderSearchResults();
-    };
-
-    window.renderSearchResults = function () {
-      const term = document.getElementById("searchInput").value.trim().toLowerCase();
-      const container = document.getElementById("searchResults");
-      container.innerHTML = "";
-
-      const filtered = !term
-        ? cachedWarranties.slice(0, 20)
-        : cachedWarranties.filter((item) => {
-            const nameMatch = (item.customerName || "").toLowerCase().includes(term);
-            const serialMatch = (item.serialNumber || "").toLowerCase().includes(term);
-            return nameMatch || serialMatch;
-          });
-
-      if (!filtered.length) {
-        container.innerHTML = `<div style="padding:12px;color:#64748b;">${currentLang === "ar" ? "لا توجد نتائج مطابقة." : "No matching records."}</div>`;
-        return;
-      }
-
-      filtered.forEach((item) => {
-        const div = document.createElement("div");
-        div.className = "result-item";
-        div.innerHTML = `
-          <div>
-            <div style="font-weight:800;">${item.customerName || "-"}</div>
-            <div style="font-size:12px;color:#475569;">${currentLang === "ar" ? "الشاصي / التسلسلي" : "Chassis / Serial"}: <b>${item.serialNumber || "-"}</b> | ${item.deviceType || ""}</div>
-          </div>
-          <button type="button" class="btn btn-primary" onclick="loadWarrantyById('${item.id}')">${currentLang === "ar" ? "فتح" : "Open"}</button>
-        `;
-        container.appendChild(div);
-      });
-    };
-
-    window.loadWarrantyById = function (id) {
-      const item = cachedWarranties.find((w) => w.id === id);
-      if (!item) return;
-      currentDocId = item.id;
-      document.getElementById("customerName").value = item.customerName || "";
-      document.getElementById("purchaseDate").value = item.purchaseDate || "";
-      document.getElementById("deviceType").value = item.deviceType || "";
-      document.getElementById("sellerName").value = item.sellerName || "";
-      document.getElementById("serialNumber").value = item.serialNumber || "";
-      document.getElementById("warrantyPeriod").value = item.warrantyPeriod || "";
-      document.getElementById("customerPhone").value = item.customerPhone || "";
-      setSignatureFromDataUrl(item.signature || "");
-      closeModal("searchModal");
-      setStatus(I18N[currentLang].loadedWarranty);
-    };
-
-    // Terms Editor
-    window.openTermsModal = function () {
-      const listEl = document.getElementById("termsEditorList");
-      listEl.innerHTML = "";
-      const activeList = termsData[currentLang] || [];
-      activeList.forEach((txt) => addTermRow(txt));
-      document.getElementById("termsModal").classList.add("open");
-    };
-
-    window.addTermRow = function (val = "") {
-      const listEl = document.getElementById("termsEditorList");
-      const row = document.createElement("div");
-      row.className = "term-edit-row";
-      row.innerHTML = `
-        <input type="text" class="form-control term-input" value="${val.replace(/"/g, "&quot;")}" />
-        <button type="button" class="btn btn-danger" onclick="this.parentElement.remove()">✕</button>
-      `;
-      listEl.appendChild(row);
-    };
-
-    window.saveTermsFromModal = async function () {
-      const inputs = Array.from(document.querySelectorAll("#termsEditorList .term-input"));
-      const updated = inputs.map((i) => i.value.trim()).filter(Boolean);
-      termsData[currentLang] = updated;
-      renderTerms();
-      await setDoc(doc(db, "aistore_meta", "terms"), termsData);
-      closeModal("termsModal");
-      setStatus(I18N[currentLang].savedCloud);
-    };
-
-    // Security Credentials
-    window.openSecModal = function () {
-      document.getElementById("newUserInput").value = credentials.user || "";
-      document.getElementById("newPassInput").value = "";
-      document.getElementById("secModal").classList.add("open");
-    };
-
-    window.saveCredentials = async function () {
-      const u = document.getElementById("newUserInput").value.trim();
-      const p = document.getElementById("newPassInput").value.trim();
-      if (!u || !p) return;
-      credentials = { user: u, pass: p };
-      await setDoc(doc(db, "aistore_meta", "credentials"), credentials);
-      closeModal("secModal");
-      setStatus(I18N[currentLang].savedCloud);
-      alert(I18N[currentLang].savedCloud);
     };
 
     window.closeModal = function (id) {
       document.getElementById(id).classList.remove("open");
     };
 
-    window.lockApp = function () {
-      document.getElementById("loginUser").value = "";
-      document.getElementById("loginPass").value = "";
-      document.getElementById("loginError").style.display = "none";
-      document.getElementById("lockScreen").style.display = "flex";
+    window.newWarranty = function () {
+      currentWarrantyId = null;
+      document.getElementById("customerName").value = "";
+      document.getElementById("purchaseDate").value = "";
+      document.getElementById("deviceType").value = "";
+      document.getElementById("sellerName").value = "";
+      document.getElementById("serialNumber").value = "";
+      document.getElementById("warrantyDuration").value = "";
+      document.getElementById("customerPhone").value = "";
+      window.clearSignature();
     };
 
-    document.getElementById("loginForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const u = document.getElementById("loginUser").value.trim();
-      const p = document.getElementById("loginPass").value.trim();
-      if (u === credentials.user && p === credentials.pass) {
-        document.getElementById("lockScreen").style.display = "none";
-      } else {
-        document.getElementById("loginError").style.display = "block";
-      }
-    });
+    function collectWarrantyPayload() {
+      const customerName = document.getElementById("customerName").value.trim();
+      const purchaseDate = document.getElementById("purchaseDate").value.trim();
+      const deviceType = document.getElementById("deviceType").value.trim();
+      const sellerName = document.getElementById("sellerName").value.trim();
+      const serialNumber = document.getElementById("serialNumber").value.trim();
+      const warrantyDuration = document.getElementById("warrantyDuration").value.trim();
+      const customerPhone = document.getElementById("customerPhone").value.trim();
+      const signature = canvas.toDataURL("image/png");
 
-    applyLang();
-    loadCloudConfig();
+      if (!currentWarrantyId) {
+        const cleanSerial = (serialNumber || "DOC").replace(/[^a-zA-Z0-9_-]/g, "");
+        currentWarrantyId = `${Date.now()}_${cleanSerial}`;
+      }
+
+      return {
+        id: currentWarrantyId,
+        customerName,
+        purchaseDate,
+        deviceType,
+        sellerName,
+        serialNumber,
+        warrantyDuration,
+        customerPhone,
+        signature,
+        updatedAt: new Date().toISOString()
+      };
+    }
+
+    // زر واحد: حفظ على السحابة أولاً ثم الانتقال مباشرة إلى الطباعة / حفظ PDF
+    window.saveAndPrintWarranty = async function () {
+      const payload = collectWarrantyPayload();
+      const btn = document.getElementById("btnSaveAndPrint");
+      const originalText = btn.textContent;
+
+      btn.disabled = true;
+      btn.textContent = i18n[currentLang].saving;
+      setStatus(i18n[currentLang].saving, false);
+
+      try {
+        if (cloudReady && db) {
+          await setDoc(doc(db, "aistore_warranties", payload.id), payload, { merge: true });
+        }
+        const localList = JSON.parse(localStorage.getItem("aistore_warranties_backup") || "[]").filter(
+          (item) => item.id !== payload.id
+        );
+        localList.unshift(payload);
+        localStorage.setItem("aistore_warranties_backup", JSON.stringify(localList.slice(0, 200)));
+
+        setStatus(i18n[currentLang].connected, false);
+        btn.disabled = false;
+        btn.textContent = originalText;
+
+        setTimeout(() => {
+          window.print();
+        }, 180);
+      } catch (err) {
+        console.error(err);
+        setStatus("خطأ في الحفظ السحابي", true);
+        btn.disabled = false;
+        btn.textContent = originalText;
+        alert("تعذر الحفظ على السحابة، تحقق من إعدادات Firestore.");
+      }
+    };
+
+    // البحث في الكفالات
+    window.openSearchModal = async function () {
+      document.getElementById("searchModal").classList.add("open");
+      document.getElementById("searchInput").value = "";
+      await loadWarrantiesCache();
+      performSearch();
+    };
+
+    async function loadWarrantiesCache() {
+      const localBackup = JSON.parse(localStorage.getItem("aistore_warranties_backup") || "[]");
+      if (cloudReady && db) {
+        try {
+          const q = query(collection(db, "aistore_warranties"), orderBy("updatedAt", "desc"), limit(100));
+          const snap = await getDocs(q);
+          const items = [];
+          snap.forEach((d) => items.push(d.data()));
+          cachedWarranties = items.length ? items : localBackup;
+          return;
+        } catch (err) {
+          console.error(err);
+        }
+      }
+      cachedWarranties = localBackup;
+    }
+
+    window.performSearch = function () {
+      const term = document.getElementById("searchInput").value.trim().toLowerCase();
+      const container = document.getElementById("searchResults");
+      container.innerHTML = "";
+
+      const filtered = cachedWarranties.filter((w) => {
+        if (!term) return true;
+        return (
+          (w.customerName || "").toLowerCase().includes(term) ||
+          (w.serialNumber || "").toLowerCase().includes(term) ||
+          (w.customerPhone || "").toLowerCase().includes(term) ||
+          (w.deviceType || "").toLowerCase().includes(term)
+        );
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `<div style="font-size:13px; color:var(--ink-muted);">لا توجد نتائج مطابقة</div>`;
+        return;
+      }
+
+      filtered.slice(0, 25).forEach((item) => {
+        const div = document.createElement("div");
+        div.className = "result-item";
+        div.innerHTML = `
+          <div class="result-meta">
+            <div><strong>${escapeHtml(item.customerName || "بدون اسم")}</strong> — ${escapeHtml(item.deviceType || "")}</div>
+            <div>الشاصي: <strong>${escapeHtml(item.serialNumber || "-")}</strong> | الهاتف: ${escapeHtml(item.customerPhone || "-")}</div>
+            <div>التاريخ: ${escapeHtml(item.purchaseDate || "-")} | المدة: ${escapeHtml(item.warrantyDuration || "-")}</div>
+          </div>
+          <button type="button" class="btn-primary" onclick="loadWarrantyById('${escapeHtml(item.id)}')">فتح</button>
+        `;
+        container.appendChild(div);
+      });
+    };
+
+    window.loadWarrantyById = function (id) {
+      const found = cachedWarranties.find((w) => w.id === id);
+      if (!found) return;
+      currentWarrantyId = found.id;
+      document.getElementById("customerName").value = found.customerName || "";
+      document.getElementById("purchaseDate").value = found.purchaseDate || "";
+      document.getElementById("deviceType").value = found.deviceType || "";
+      document.getElementById("sellerName").value = found.sellerName || "";
+      document.getElementById("serialNumber").value = found.serialNumber || "";
+      document.getElementById("warrantyDuration").value = found.warrantyDuration || "";
+      document.getElementById("customerPhone").value = found.customerPhone || "";
+      setSignatureDataUrl(found.signature || "");
+      window.closeModal("searchModal");
+    };
+
+    // شروط الكفالة
+    window.openTermsModal = function () {
+      const currentLis = Array.from(document.querySelectorAll("#exclusionsList li")).map((li) => li.textContent);
+      const currentNotes = Array.from(document.querySelectorAll("#generalNotesBox p")).map((p) =>
+        p.textContent.replace(/^-\s*/, "")
+      );
+      document.getElementById("editExclusionsText").value = currentLis.join("\n");
+      document.getElementById("editNotesText").value = currentNotes.join("\n");
+      document.getElementById("termsModal").classList.add("open");
+    };
+
+    window.saveTermsToCloud = async function () {
+      const exclusions = document
+        .getElementById("editExclusionsText")
+        .value.split("\n")
+        .map((s) => s.trim())
+        .filter(Boolean);
+      const notes = document
+        .getElementById("editNotesText")
+        .value.split("\n")
+        .map((s) => s.trim())
+        .filter(Boolean);
+
+      const updatedTerms = { exclusions, notes };
+      renderTerms(updatedTerms);
+      localStorage.setItem("aistore_terms_backup", JSON.stringify(updatedTerms));
+
+      if (cloudReady && db) {
+        try {
+          await setDoc(doc(db, "aistore_meta", "terms"), updatedTerms, { merge: true });
+        } catch (err) {
+          console.error(err);
+        }
+      }
+      window.closeModal("termsModal");
+    };
+
+    // الحماية وتغيير اسم المستخدم والرقم السري
+    window.openSecurityModal = function () {
+      document.getElementById("newAdminUsername").value = authCreds.username;
+      document.getElementById("newAdminPassword").value = authCreds.password;
+      document.getElementById("securityModal").classList.add("open");
+    };
+
+    window.saveCredentialsToCloud = async function () {
+      const newUser = document.getElementById("newAdminUsername").value.trim();
+      const newPass = document.getElementById("newAdminPassword").value.trim();
+      if (!newUser || !newPass) {
+        alert("يرجى إدخال اسم المستخدم والرقم السري");
+        return;
+      }
+
+      authCreds = { username: newUser, password: newPass };
+      localStorage.setItem("aistore_creds_backup", JSON.stringify(authCreds));
+
+      if (cloudReady && db) {
+        try {
+          await setDoc(doc(db, "aistore_meta", "auth"), authCreds, { merge: true });
+        } catch (err) {
+          console.error(err);
+        }
+      }
+      window.closeModal("securityModal");
+      alert("تم تحديث اسم المستخدم والرقم السري بنجاح");
+    };
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    async function initApp() {
+      applyLanguage();
+
+      const savedCreds = localStorage.getItem("aistore_creds_backup");
+      if (savedCreds) {
+        try {
+          authCreds = { ...authCreds, ...JSON.parse(savedCreds) };
+        } catch (_) {}
+      }
+
+      const savedTerms = localStorage.getItem("aistore_terms_backup");
+      if (savedTerms) {
+        try {
+          renderTerms(JSON.parse(savedTerms));
+        } catch (_) {
+          renderTerms(defaultTerms);
+        }
+      } else {
+        renderTerms(defaultTerms);
+      }
+
+      try {
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        cloudReady = true;
+        setStatus(i18n[currentLang].connected, false);
+
+        const authSnap = await getDoc(doc(db, "aistore_meta", "auth"));
+        if (authSnap.exists()) {
+          authCreds = { ...authCreds, ...authSnap.data() };
+          localStorage.setItem("aistore_creds_backup", JSON.stringify(authCreds));
+        }
+
+        const termsSnap = await getDoc(doc(db, "aistore_meta", "terms"));
+        if (termsSnap.exists()) {
+          renderTerms(termsSnap.data());
+          localStorage.setItem("aistore_terms_backup", JSON.stringify(termsSnap.data()));
+        }
+      } catch (err) {
+        console.error(err);
+        setStatus("وضع محلي", true);
+      }
+
+      if (sessionStorage.getItem("aistore_unlocked") !== "1") {
+        showAuthModal();
+      }
+    }
+
+    initApp();
   </script>
 </body>
 </html>
